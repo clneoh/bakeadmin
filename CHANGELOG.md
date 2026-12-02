@@ -10,6 +10,8 @@
 
 **Measured:** 320px — words 158px, no sideways scroll; 369px — words 177px; 412px — words 220px; 1280px — unchanged. The test that guards the small phone now also pins the three rules, each broken on purpose and failing by its own message. All tests green.
 
+4. ⚠️ **A TEST THAT FAILED ONLY ON THE 1ST AND 2ND OF A MONTH, fixed (the app was right).** Found while checking this release: the consolidated-invoice test "picking one customer" went red on 2 Dec. ⭐ **Measured with a frozen clock: red on 1 and 2 Dec, green on 3 Dec, 15 Dec and 13 Nov.** The test before it steps the day back twice and the screen remembers the day it shows — on purpose — so on the 2nd it was left on 30 Nov, and "A month" then honestly showed November, with nothing sold. ⭐ That test now steps forward again and leaves the screen where it found it; the whole suite is green on 1 Jan and 2 Mar too. **Nothing in your app changed for this.**
+
 No database step.
 
 **13 Nov 2026 — engine v688, THE /store2/ TRIAL IS DROPPED (NO DATABASE STEP).**
