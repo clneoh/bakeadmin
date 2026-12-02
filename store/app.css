@@ -2702,3 +2702,19 @@ button.prod-next.off::after { content: ""; }
   .step-btn { width: 34px; height: 34px; font-size: 17px; }
   .stepper-val { width: 34px; }
 }
+/* ★★★ ON A PHONE THE PRICE AND THE + AND − GO UNDER THE WORDS, NOT BESIDE THEM (v689). Her words, with her
+   own screenshot: __"see the layout of the words, it is so odd"__ — "golden, / airy / crumb" and "Keeping /
+   it: Best / on the / day." one or two words to a line down a narrow strip.
+   ⚠️⚠️ MEASURED at 369px (her phone): the card is three columns — photo 120, the price-and-stepper column 134,
+   and **33px left for the words**, so one product's card stood 626px tall. ⭐ Below 480px the price column
+   becomes a ROW under the words (price on the left, + and − on the right), so the words get the whole width
+   beside the photo. ⚠️ On a wider screen the row stays as it was — there the column is room well spent. */
+@media (max-width: 480px) {
+  .card-head { flex-direction: column; align-items: stretch; gap: 10px; }
+  .card-side { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; row-gap: 8px; }
+  .menu-item .stepper { align-self: auto; }
+  /* ⚠️ MEASURED: price 83 + the + and − 132 did not fit the 177px beside the photo, and the two buttons SHRANK
+     to 23px (the + ran 5px off the card) — a target too small for a thumb. ⭐ They keep their size; the + and −
+     drop under the price when the row has no room for both. */
+  .menu-item .step-btn { flex: 0 0 auto; }
+}

@@ -1,4 +1,16 @@
-# Jienluv2bake — change history (v54 → v688)
+# Jienluv2bake — change history (v54 → v689)
+
+**2 Dec 2026 — engine v689, ON A PHONE THE PRODUCT'S WORDS GET THE WHOLE WIDTH BESIDE THE PHOTO (NO DATABASE STEP).**
+
+**Your words, with your own screenshot:** __"see the layout of the words, it is so odd"__ — "golden, / airy / crumb" and "Keeping / it: Best / on the / day." one or two words to a line.
+
+1. ⚠️⚠️ **MEASURED ON YOUR PHONE'S WIDTH (369px):** the card was three columns — the photo 120px, the price and the + and − 134px, and **33px left for the words**, so the Focaccia's one card stood **626px** tall.
+2. ⭐ **On a phone the price and the + and − now sit UNDER the words**, so the words have the whole width beside the photo: **33px → 177px**, and the card is **297px** tall instead of 626. On a laptop nothing changed.
+3. ⚠️ **The + and − keep their full size.** The first try squeezed them to 23px (and the + ran off the card); they now stay 40px and drop under the price when there is no room for both on one line.
+
+**Measured:** 320px — words 158px, no sideways scroll; 369px — words 177px; 412px — words 220px; 1280px — unchanged. The test that guards the small phone now also pins the three rules, each broken on purpose and failing by its own message. All tests green.
+
+No database step.
 
 **13 Nov 2026 — engine v688, THE /store2/ TRIAL IS DROPPED (NO DATABASE STEP).**
 

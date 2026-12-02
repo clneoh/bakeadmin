@@ -167,10 +167,16 @@ test("★★ the period pill really re-scopes the document", () => {
   // ⚠️ DRIVEN, NOT ASSERTED TO EXIST. The fifth of October holds only Aunty Bee's order.
   press(root, "A day");
   press(root, "‹");
-  press(root, "‹"); // back to the 5th
+  press(root, "‹"); // two days back from today
   const said = txt(root);
   assert.match(said, /by bake day/, "the basis stopped being stated");
   assert.match(said, /A day/, "the day pill did not take");
+  // ⚠️⚠️ AND THE SCREEN IS LEFT WHERE IT WAS FOUND (2 Dec 2026). The screen REMEMBERS the day it shows, on
+  // purpose — so two steps back on the 1st or 2nd of a month left it in LAST month, and the next test's
+  // "A month" honestly opened on a month with nothing sold. ⭐ MEASURED with a frozen clock: red on 1 and
+  // 2 Dec, green on 3 Dec, 15 Dec and 13 Nov. ⚠️ The app was right; this test moved the floor under the next.
+  press(root, "›");
+  press(root, "›");
 });
 
 test("★ picking one customer takes the other one out of the document", () => {

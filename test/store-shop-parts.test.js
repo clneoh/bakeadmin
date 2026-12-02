@@ -59,6 +59,16 @@ test("★★★ the item row puts the price and the stepper on the right, the co
 test("★★ the row does not scroll the page sideways on a small phone (v633_2)", () => {
   assert.match(CSS, /@media \(max-width: 360px\)[\s\S]{0,400}\.menu-thumb \{ width: 92px/,
     "★ the row's fixed widths are back at full size on a small screen — **measured: 120 + 134 + gaps ran past 320px**");
+  // ★★★ (v689) Her words: __"see the layout of the words, it is so odd"__ — measured at 369px, three columns left
+  // the words 33px and one card stood 626px tall. On a phone the price and the + and − go UNDER the words.
+  const phone = CSS.slice(CSS.indexOf("@media (max-width: 480px)"));
+  assert.ok(CSS.includes("@media (max-width: 480px)"), "★ the phone rule is gone — the words are back to a 33px strip");
+  assert.match(phone, /\.card-head \{ flex-direction: column;/,
+    "★ the price column sits BESIDE the words again on a phone — measured, it left them 33px");
+  assert.match(phone, /\.card-side \{ flex-direction: row; flex-wrap: wrap;/,
+    "★ the price and the + and − no longer form a row that can wrap under the words");
+  assert.match(phone, /\.menu-item \.step-btn \{ flex: 0 0 auto; \}/,
+    "★ the + and − may shrink again — measured, they squeezed to 23px and the + ran off the card");
   // The stamp must not take part in laying out the week.
   assert.match(CSS, /\.cal-stamp \{\s*\n\s*position: absolute;/,
     "★ the FULL stamp is back in the flow — measured, it widened its week column to 69px and the grid overflowed");
